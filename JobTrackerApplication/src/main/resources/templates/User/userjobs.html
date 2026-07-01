@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Jobs</title>
+</head>
+<body>
+
+<h2>💼 Browse Jobs</h2>
+
+<a href="/addJob">➕ Add Job</a>
+
+<table border="1">
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Location</th>
+    </tr>
+
+    <tr th:each="job : ${jobs}">
+        <td th:text="${job.companyName}"></td>
+        <td th:text="${job.jobRole}"></td>
+        <td th:text="${job.location}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,19 +1,18 @@
 spring:
-  application:
-    name: JobTrackerApplication
-datasourse:
-driver-class-name: com.mysql.cj.jdbc.Driver
-url: mysql.jdbc.mysql://localhost:3306/jtdata
-username: root
-passwoed: root
-jpa:
-hibernate:
-ddl-auto: update
-show_mysql: true
-thymeleaf:
-    cache: false
-  
-server:
-  port: 9977
-	
+  datasource:
+    url: jdbc:mysql://localhost:3306/jobtracker
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Applications List</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:20px;
+background:#f4f4f4;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#2c3e50;
+color:white;
+}
+
+.btn{
+padding:6px 12px;
+text-decoration:none;
+border-radius:5px;
+margin:2px;
+}
+
+.update{
+background:orange;
+color:white;
+}
+
+.delete{
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.status-form{
+display:inline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Applications List</h2>
+
+<p>
+Total Applications :
+<b th:text="${totalCount}"></b>
+</p>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Application ID</th>
+
+<th>Candidate Name</th>
+
+<th>Job Title</th>
+
+<th>Status</th>
+
+<th>Applied Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="app : ${applications}">
+
+<td th:text="${app.id}"></td>
+
+<td th:text="${app.user.username}"></td>
+
+<td th:text="${app.job != null ? app.job.title : 'N/A'}"></td>
+
+<td th:text="${app.status != null ? app.status.name : 'N/A'}"></td>
+<td th:text="${app.appliedDate}"></td>
+
+<td>
+
+<a class="btn update"
+th:href="@{/admin/applications/{id}(id=${app.id})}">
+Update
+</a>
+
+
+<form class="status-form"
+th:action="@{/admin/applications/{id}/delete(id=${app.id})}"
+method="post">
+
+<button class="delete">
+Delete
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Job</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        .container{
+            width:400px;
+            margin:auto;
+            border:1px solid gray;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:8px;
+            margin-top:5px;
+            margin-bottom:15px;
+        }
+
+        button{
+            padding:10px 20px;
+            cursor:pointer;
+        }
+
+        h2{
+            text-align:center;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Add New Job</h2>
+
+<form th:action="@{/admin/saveJob}" 
+      method="post" 
+      th:object="${job}">
+
+    <label>Job Role</label>
+    <input type="text"
+           th:field="*{jobRole}"
+           placeholder="Enter Job Role"
+           required>
+
+    <label>Company Name</label>
+    <input type="text"
+           th:field="*{companyName}"
+           placeholder="Enter Company Name"
+           required>
+
+    <label>Location</label>
+    <input type="text"
+           th:field="*{location}"
+           placeholder="Enter Location"
+           required>
+
+    <label>Salary</label>
+    <input type="number"
+           th:field="*{salary}"
+           placeholder="Enter Salary"
+           required>
+
+    <label>Description</label>
+    <textarea th:field="*{description}"
+              placeholder="Enter Description"
+              rows="5">
+    </textarea>
+
+    <button type="submit">
+        Save Job
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/admin/jobs}">
+    Back To Manage Jobs
+</a>
+
+</div>
+
+</body>
+</html>    
