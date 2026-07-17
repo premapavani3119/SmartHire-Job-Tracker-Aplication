@@ -68,7 +68,7 @@ public class ApplicationController {
 
         return "redirect:/user/jobs?success";
     }
-    @GetMapping("/user/applications")
+    @GetMapping("/applications")
     public String viewApplications(
             Principal principal,
             Model model){
@@ -89,25 +89,7 @@ public class ApplicationController {
         return "applications";
     }
     
-    //profile method
-    @GetMapping("/profile")
-    public String profile(
-            Principal principal,
-            Model model){
-
-        String username = principal.getName();
-
-        Users user = userRepo
-                .findByUsername(username)
-                .orElseThrow();
-
-        model.addAttribute(
-                "user",
-                user
-        );
-
-        return "profile";
-    }
+   
 }
 
     

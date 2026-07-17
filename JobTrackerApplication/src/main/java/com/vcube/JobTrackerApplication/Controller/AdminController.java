@@ -85,11 +85,32 @@ public class AdminController {
 
         JobApplication application = applicationService.getById(id);
 
-        System.out.println("----------------------");
+        System.out.println("================================");
         System.out.println("Application Id : " + application.getId());
-        System.out.println("User : " + application.getUser());
-        System.out.println("Job : " + application.getJob());
-        System.out.println("----------------------");
+
+        if (application.getUser() == null) {
+            System.out.println("User is NULL");
+        } else {
+            System.out.println("User Id : " + application.getUser().getId());
+            System.out.println("Username : " + application.getUser().getUsername());
+            System.out.println("Email : " + application.getUser().getEmail());
+        }
+
+        if (application.getJob() == null) {
+            System.out.println("Job is NULL");
+        } else {
+            System.out.println("Job Id : " + application.getJob().getId());
+            System.out.println("Job Title : " + application.getJob().getTitle());
+            System.out.println("Company : " + application.getJob().getCompany());
+        }
+
+        if (application.getStatus() == null) {
+            System.out.println("Status is NULL");
+        } else {
+            System.out.println("Status : " + application.getStatus().getName());
+        }
+
+        System.out.println("================================");
 
         model.addAttribute("application", application);
 
@@ -98,7 +119,6 @@ public class AdminController {
 
         return "admin/detail";
     }
-    
 
     @PostMapping("/applications/{id}/status")
     public String updateStatus(@PathVariable Long id,
@@ -174,4 +194,4 @@ public class AdminController {
 
         return "redirect:/admin/users";
     }
-}
+} 	
